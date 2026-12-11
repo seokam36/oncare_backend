@@ -1,5 +1,12 @@
 # 온케어 스케줄 - 방문요양 일정·인력 매칭 플랫폼
 
+![Java](https://img.shields.io/badge/Java_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot_4.1-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
+![WebSocket](https://img.shields.io/badge/WebSocket·STOMP-010101?style=flat-square&logo=socketdotio&logoColor=white)
+![React](https://img.shields.io/badge/React_19-61DAFB?style=flat-square&logo=react&logoColor=black)
+
 보호자의 방문요양 신청에 조건이 맞는 요양보호사를 추천하고, 배정부터 수락, 방문 완료, 후기까지 한곳에서 관리하는 서비스입니다.
 
 이 저장소는 백엔드입니다. 화면은 [oncare_frontend](https://github.com/limjunhee/oncare_frontend)에 있습니다.
@@ -35,6 +42,27 @@
 
 ## 주요 기능
 
+<table>
+  <tr>
+    <td align="center"><b>보호자 · 여러 날짜 방문 신청</b></td>
+    <td align="center"><b>관리자 · 추천 후보 상위 3명</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/apply.png" alt="희망 날짜 여러 개와 날짜별 시간을 선택하는 방문 신청 화면" width="400"></td>
+    <td><img src="docs/images/assign.png" alt="2일 묶음 신청에 대해 점수순으로 추천된 요양보호사 3명을 보여 주는 배정 화면" width="400"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>보호자 ↔ 요양보호사 실시간 채팅</b></td>
+    <td align="center"><b>AI 문의 상담</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/chat.png" alt="보호자와 요양보호사 화면에 같은 대화가 실시간으로 표시되는 채팅 화면" width="400"></td>
+    <td><img src="docs/images/ai-inquiry.png" alt="보호자 질문에 AI가 답변한 문의 상담 화면" width="400"></td>
+  </tr>
+</table>
+
+<sub>화면의 이름·주소·일정은 샘플 데이터입니다.</sub>
+
 | 사용자 | 기능 |
 |---|---|
 | 공통 | 로그인, 토큰 재발급, 이메일 인증 회원가입 |
@@ -44,14 +72,61 @@
 
 ## 기술 스택
 
-| 구분 | 기술 |
-|---|---|
-| 백엔드 | Java 21, Spring Boot 4.1, Spring Data JPA, WebClient, Gradle |
-| 인증 | JWT(HttpOnly 쿠키), BCrypt |
-| 데이터 | MySQL, Redis |
-| 실시간 통신 | WebSocket, STOMP |
-| 외부 API | 카카오 로컬 API(주소 좌표 변환), Gemini(문의 상담·FAQ·후기 분석), Gmail SMTP(인증 메일) |
-| 프론트엔드 | React 19, Vite 8, Tailwind CSS 4, React Router 7, Axios, Recharts |
+<table>
+<tr>
+<td width="100"><b>백엔드</b></td>
+<td>
+<img src="https://skillicons.dev/icons?i=java,spring,gradle&perline=10" height="44" alt=""><br>
+<img src="https://img.shields.io/badge/Java_21-ED8B00?style=flat-square" alt="Java 21">
+<img src="https://img.shields.io/badge/Spring_Boot_4.1-6DB33F?style=flat-square" alt="Spring Boot 4.1">
+<img src="https://img.shields.io/badge/Spring_Data_JPA-6DB33F?style=flat-square" alt="Spring Data JPA">
+<img src="https://img.shields.io/badge/WebClient-6DB33F?style=flat-square" alt="WebClient">
+<img src="https://img.shields.io/badge/Gradle-02303A?style=flat-square&logo=gradle&logoColor=white" alt="Gradle">
+</td>
+</tr>
+<tr>
+<td width="100"><b>인증</b></td>
+<td>
+<img src="https://img.shields.io/badge/JWT_(HttpOnly_쿠키)-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" alt="JWT (HttpOnly 쿠키)">
+<img src="https://img.shields.io/badge/BCrypt-555555?style=flat-square" alt="BCrypt">
+</td>
+</tr>
+<tr>
+<td width="100"><b>데이터</b></td>
+<td>
+<img src="https://skillicons.dev/icons?i=mysql,redis&perline=10" height="44" alt=""><br>
+<img src="https://img.shields.io/badge/MySQL_8-4479A1?style=flat-square" alt="MySQL 8">
+<img src="https://img.shields.io/badge/Redis_(토큰·인증번호)-DC382D?style=flat-square" alt="Redis (토큰·인증번호)">
+</td>
+</tr>
+<tr>
+<td width="100"><b>실시간 통신</b></td>
+<td>
+<img src="https://img.shields.io/badge/WebSocket-010101?style=flat-square&logo=socketdotio&logoColor=white" alt="WebSocket">
+<img src="https://img.shields.io/badge/STOMP_(채팅·알림)-6DB33F?style=flat-square" alt="STOMP (채팅·알림)">
+</td>
+</tr>
+<tr>
+<td width="100"><b>외부 API</b></td>
+<td>
+<img src="https://img.shields.io/badge/카카오_로컬_API_(주소→좌표)-FFCD00?style=flat-square&logo=kakao&logoColor=black" alt="카카오 로컬 API (주소→좌표)">
+<img src="https://img.shields.io/badge/Gemini_(문의·후기_분석)-8E75B2?style=flat-square&logo=googlegemini&logoColor=white" alt="Gemini (문의·후기 분석)">
+<img src="https://img.shields.io/badge/Gmail_SMTP_(인증_메일)-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Gmail SMTP (인증 메일)">
+</td>
+</tr>
+<tr>
+<td width="100"><b>프론트엔드</b></td>
+<td>
+<img src="https://skillicons.dev/icons?i=react,vite,tailwind&perline=10" height="44" alt=""><br>
+<img src="https://img.shields.io/badge/React_19-61DAFB?style=flat-square&logoColor=black" alt="React 19">
+<img src="https://img.shields.io/badge/Vite_8-646CFF?style=flat-square" alt="Vite 8">
+<img src="https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square" alt="Tailwind CSS 4">
+<img src="https://img.shields.io/badge/React_Router_7-CA4245?style=flat-square&logo=reactrouter&logoColor=white" alt="React Router 7">
+<img src="https://img.shields.io/badge/Axios-5A29E4?style=flat-square&logo=axios&logoColor=white" alt="Axios">
+<img src="https://img.shields.io/badge/Recharts-22B5BF?style=flat-square" alt="Recharts">
+</td>
+</tr>
+</table>
 
 ### 선택 이유
 - **Redis**: 리프레시 토큰과 이메일 인증번호는 정해진 시간이 지나면 사라져야 합니다. 만료 시간을 지정할 수 있어 따로 삭제 작업을 만들지 않아도 됩니다.
